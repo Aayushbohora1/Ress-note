@@ -1,0 +1,74 @@
+# Build Prompt: RessNote — Browser-Based SQL Editor for Students
+
+Copy everything below into your AI coding assistant (e.g. Claude Code) to build the app.
+
+---
+
+## Prompt
+
+Build a web app called **RessNote** — a zero-install, browser-based SQL learning environment for students. No backend server, no login, no app installation. Everything runs client-side.
+
+### UI Reference
+
+I'm attaching a reference screenshot of an existing SQL editor UI. Match its layout and visual style closely:
+- Dark theme, purple/violet accent color for primary actions and syntax highlighting
+- **Top bar**: app name/logo on the left, filename tab with unsaved-dot indicator, centered `Run`/`Clear`/`Save` buttons, Share icon on the right
+- **Left sidebar**: "Database Explorer" — collapsible tree showing databases → tables → columns (with icons for PK, data types), plus a "New Database" button and a "Files" panel below listing saved `.sql` scripts with a storage usage bar at the bottom
+- **Center**: line-numbered SQL code editor with syntax highlighting (keywords, strings, comments in distinct colors), current line/column indicator and error status in the bottom-right of the editor
+- **Below editor**: tabbed panel — "Output" (result grid), "Messages" (execution log), "Explain Plan" — with Export button, view toggles (table/grid/list), and an execution summary bar (time, row count, column count)
+- **Bottom**: a terminal/REPL panel showing raw command history and results, with a Clear button
+- **Right sidebar**: "Schema" / "Help" tabs — Help shows a categorized SQL cheat sheet (Database, Table, Data, Clause, Join) with a "View Full Cheat Sheet" button
+
+Adapt this layout to be responsive, but keep the overall structure and dark aesthetic recognizable.
+
+### Core Technology
+
+- Use **sql.js** (SQLite compiled to WebAssembly) as the SQL engine. Run it inside a **Web Worker** so heavy or accidental infinite-loop queries never freeze the editor UI.
+- No server, no API calls, no authentication. The entire app must work fully offline after first load.
+- Persist all data locally in the browser using **IndexedDB** (not localStorage — it's too small and synchronous). Never rely on data surviving only in memory.
+
+### Project System (the core requirement)
+
+Because many students share the same school computer, the app must NOT assume one user per browser. Instead:
+
+1. On first load (and any time), show a **"Projects" home screen** — a grid/list of named projects (e.g. "Aayushproject", "RamPractice"), each with a "+ New Project" tile.
+2. Each project is a **fully isolated workspace**:
+   - Its own set of databases (a student can create multiple DBs inside their project, e.g. `school`, `practice`)
+   - Its own saved `.sql` script files
+   - Its own storage quota display
+   - Stored under its own IndexedDB namespace/key so projects never mix or leak into each other
+3. Opening a project loads straight into the SQLLab-style editor scoped to that project only.
+4. Include an easy way to **rename, duplicate, export (as a downloadable file), and delete** a project — deletion should require a confirmation step since there's no login/account recovery.
+5. Add a lightweight **"Back to Projects"** control always visible from within the editor, so a student can safely switch away without another student on the same machine seeing their work by default (each project should be clearly labeled with the owner's name they chose when creating it).
+6. No accounts, no passwords — the isolation is purely structural (separate storage per project), not security-based. Make this limitation clear in the UI copy (e.g. "Projects aren't password protected — anyone using this computer can open them. Don't store real personal data.")
+
+### SQL Editor Feature Set
+
+Implement every standard feature students would expect from a real SQL compiler site:
+
+- Full CRUD: `CREATE DATABASE`-equivalent (new SQLite DB per project), `CREATE TABLE`, `ALTER TABLE`, `DROP TABLE`, `INSERT`, `UPDATE`, `DELETE`, `SELECT`
+- Joins (INNER/LEFT/RIGHT/FULL — note SQLite's actual join support and handle unsupported ones gracefully with a clear message), subqueries, aggregations, `GROUP BY`/`HAVING`, `ORDER BY`, `LIMIT`/`OFFSET`
+- Multi-statement scripts (run the whole file, or just the selected/current statement)
+- Syntax highlighting and basic autocomplete for SQL keywords + live table/column names from the current schema
+- Inline error messages with line numbers when a query fails, written in plain language (not raw SQLite error codes) — this is for beginners
+- **Explain Plan** tab: run `EXPLAIN QUERY PLAN` and show it in a readable format
+- Live schema-aware Database Explorer — the tree must reflect the actual current database state, not mock data
+- Result grid that supports sorting by column, and an Export option (CSV/JSON download)
+- Auto-save the current script to the project as the student types (debounced), plus an explicit "Save" for named versions
+- Terminal/REPL panel that executes one-line commands against the same live DB instance
+- A "Reset to starter schema" button so a student can always get back to a clean example database (ship with a default `school` example: `students`, `teachers`, `departments` tables with sample rows, matching the reference screenshot)
+
+### Student-Friendly Details
+
+- Every empty state should explain what to do next in plain language, not just say "No data"
+- Error messages should teach, not just report (e.g. "Ln 3: `student` table doesn't exist yet — did you mean `students`?")
+- Keep the built-in cheat sheet panel from the reference image (Database / Table / Data / Clause / Join sections) since it's a good ambient teaching tool
+- Include a subtle onboarding tooltip flow for first-time users of a new project ("This is your Database Explorer — it updates automatically as you create tables")
+
+### Non-Goals for This Version
+
+- No user accounts, no cloud sync, no real authentication
+- No multi-user real-time collaboration
+- No server-side execution of any kind
+
+Build this as a single cohesive web app. Prioritize correctness of SQL execution and safety of project data isolation over visual polish — but do match the reference screenshot's layout and color language closely.

@@ -1,0 +1,13 @@
+{
+  "name": "ressnote",
+  "version": "1.0.0",
+  "description": "RessNote — zero-install SQL & Python notebooks for students, running fully in the browser.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "license": "MIT"
+}

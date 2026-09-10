@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RessNote — a zero-install, browser-based SQL learning environment for students. No login, no server, works offline.">
+<meta name="theme-color" content="#12101a">
+<title>RessNote — SQL Editor for Students</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- When you host RessNote on a real domain, replace the relative og:image URLs
+     below with the full address, e.g. https://yourdomain.com/assets/logo-256.png -->
+<meta property="og:site_name" content="RessNote">
+<meta property="og:title" content="RessNote — SQL & Python Notebooks for Students">
+<meta property="og:description" content="Write SQL and Python right in the browser. No install, no login, nothing leaves this computer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo-256.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RessNote — SQL & Python Notebooks for Students">
+<meta name="twitter:description" content="Write SQL and Python right in the browser. No install, no login, nothing leaves this computer.">
+<meta name="twitter:image" content="assets/logo-256.png">
+<link rel="stylesheet" href="css/style.css">
+<script>window.__rnErrors=[];window.addEventListener('error',function(e){window.__rnErrors.push(String(e.message||e))});window.addEventListener('unhandledrejection',function(e){window.__rnErrors.push('promise: '+String(e.reason&&e.reason.message||e.reason))});try{document.documentElement.dataset.theme=localStorage.getItem('rn-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></symbol>
+<symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+<symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></symbol>
+<symbol id="i-panel-right" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+<symbol id="i-rows" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9.33" x2="21" y2="9.33"/><line x1="3" y1="14.66" x2="21" y2="14.66"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.9 10.55c.55.5.9 1.15.9 1.95v.5h6v-.5c0-.8.35-1.45.9-1.95A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-bulb-off" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.9 10.55c.55.5.9 1.15.9 1.95v.5h6v-.5c0-.8.35-1.45.9-1.95A6 6 0 0 0 12 3z"/><line x1="4" y1="4" x2="20" y2="20"/></symbol>
+</defs>
+</svg>
+
+<noscript><div class="noscript">RessNote needs JavaScript to run — please enable it and reload.</div></noscript>
+
+<div id="home-screen" class="screen">
+  <header class="home-header">
+    <div class="home-brand">
+      <span class="logo-badge"><img src="assets/logo.png" alt="RessNote logo"></span>
+      <div>
+        <h1>RessNote</h1>
+        <p>A zero-install SQL playground for students — nothing leaves this browser.</p>
+      </div>
+    </div>
+    <div class="home-actions">
+      <button class="icon-btn js-theme" title="Toggle light / dark theme" aria-label="Toggle theme"><svg class="ic theme-ic"><use href="#i-bulb"/></svg></button>
+      <button class="btn ghost" id="btn-import-project"><svg class="ic"><use href="#i-upload"/></svg>Import project</button>
+      <input type="file" id="import-file-input" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <div class="disclaimer" id="disclaimer-banner">
+    <svg class="ic"><use href="#i-alert"/></svg>
+    <span>Projects aren't password protected — anyone using this computer can open them. Don't store real personal data.</span>
+    <button class="icon-btn small" id="disclaimer-close" aria-label="Dismiss"><svg class="ic"><use href="#i-x-circle"/></svg></button>
+  </div>
+
+  <main class="home-main">
+    <div class="home-main-head">
+      <h2>Your projects</h2>
+      <span class="muted" id="home-count"></span>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+    <div class="home-empty" id="home-empty" hidden>
+      <span class="logo-badge big"><img src="assets/logo.png" alt="RessNote logo"></span>
+      <h3>No projects yet</h3>
+      <p>Create your first project to start practicing SQL.<br>Each project is a private workspace with its own databases and scripts — perfect when students share one computer.</p>
+      <button class="btn primary" id="btn-new-project-empty"><svg class="ic"><use href="#i-plus"/></svg>New Project</button>
+    </div>
+  </main>
+</div>
+
+<div id="editor-screen" class="screen" hidden>
+  <header class="topbar">
+    <div class="tb-left">
+      <button class="icon-btn" id="btn-back-home" title="Back to Projects" aria-label="Back to Projects"><svg class="ic"><use href="#i-back"/></svg></button>
+      <span class="brand-mini"><img src="assets/logo.png" alt="">RessNote</span>
+      <button class="file-tab" id="file-tab" title="Current script">
+        <svg class="ic"><use href="#i-file"/></svg>
+        <span id="file-tab-name">untitled.sql</span>
+        <i class="dot" id="file-dot" hidden></i>
+      </button>
+    </div>
+    <div class="tb-center">
+      <button class="btn primary" id="btn-run" title="Run script (Ctrl+Enter)"><svg class="ic"><use href="#i-play"/></svg>Run</button>
+      <button class="btn ghost" id="btn-clear" title="Clear editor"><svg class="ic"><use href="#i-x-circle"/></svg>Clear</button>
+      <button class="btn ghost" id="btn-save" title="Save version (Ctrl+S)"><svg class="ic"><use href="#i-save"/></svg>Save</button>
+    </div>
+    <div class="tb-right">
+      <button class="icon-btn" id="btn-toggle-term" title="Toggle Terminal" aria-label="Toggle terminal"><svg class="ic"><use href="#i-terminal"/></svg></button>
+      <button class="icon-btn js-theme" title="Toggle light / dark theme" aria-label="Toggle theme"><svg class="ic theme-ic"><use href="#i-bulb"/></svg></button>
+      <button class="icon-btn" id="btn-share" title="Copy script to clipboard" aria-label="Share"><svg class="ic"><use href="#i-share"/></svg></button>
+      <button class="icon-btn" id="btn-toggle-left" title="Toggle Database Explorer" aria-label="Toggle left sidebar"><svg class="ic"><use href="#i-panel-left"/></svg></button>
+      <button class="icon-btn" id="btn-toggle-right" title="Toggle Help / Schema" aria-label="Toggle right sidebar"><svg class="ic"><use href="#i-panel-right"/></svg></button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar-left" id="sidebar-left">
+      <section class="panel explorer-panel">
+        <div class="panel-head">
+          <h3>Database Explorer</h3>
+          <div class="panel-actions">
+            <button class="icon-btn small" id="btn-reset-db" title="Reset active database to starter schema"><svg class="ic"><use href="#i-refresh"/></svg></button>
+            <button class="icon-btn small accent" id="btn-new-db" title="New database"><svg class="ic"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <div class="tree" id="db-tree"></div>
+      </section>
+      <section class="panel files-panel">
+        <div class="panel-head">
+          <h3>Files</h3>
+          <div class="panel-actions">
+            <button class="icon-btn small accent" id="btn-new-file" title="New script"><svg class="ic"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <div class="files-list" id="files-list"></div>
+        <div class="storage">
+          <div class="storage-bar"><i id="storage-fill"></i></div>
+          <span class="muted" id="storage-text">0 B used</span>
+        </div>
+      </section>
+    </aside>
+    <div class="drag-bar v" id="drag-left" title="Drag to resize"></div>
+
+    <main class="center-col">
+      <div class="editor-area">
+        <div class="editor-shell" id="editor-shell">
+          <div class="gutter" id="gutter">1</div>
+          <div class="edit-body">
+            <div class="caret-line" id="caret-line"></div>
+            <pre class="hl" id="hl" aria-hidden="true"></pre>
+            <textarea id="sql-input" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="-- Type SQL here, then press Run (Ctrl+Enter)&#10;-- Try: SELECT 1 + 1 AS two;"></textarea>
+            <div class="ac-popup" id="ac-popup" hidden></div>
+          </div>
+        </div>
+        <div class="statusbar">
+          <span id="pos-label">Ln 1, Col 1</span>
+          <span class="flex-spacer"></span>
+          <span id="err-status" class="ok"><i class="dot-ok"></i>Ready</span>
+        </div>
+        <div class="error-strip" id="error-strip" hidden>
+          <svg class="ic"><use href="#i-alert"/></svg>
+          <span id="error-strip-text"></span>
+          <button class="icon-btn small" id="error-strip-close" aria-label="Dismiss error"><svg class="ic"><use href="#i-x-circle"/></svg></button>
+        </div>
+        <div class="editor-gate" id="editor-gate" hidden>
+          <svg class="ic big"><use href="#i-file"/></svg>
+          <h4>Create a script to start coding</h4>
+          <p>Your SQL lives in script files inside this project. Make your first one — it only takes a second.</p>
+          <button class="btn primary" id="btn-gate-newfile"><svg class="ic"><use href="#i-plus"/></svg>New Script</button>
+        </div>
+      </div>
+      <div class="drag-bar h" id="drag-editor" title="Drag to resize"></div>
+
+      <section class="tabs-panel">
+        <div class="tabs-header">
+          <button class="tab active" data-tab="output">Output</button>
+          <button class="tab" data-tab="messages">Messages<i class="tab-badge" id="msg-badge" hidden>0</i></button>
+          <button class="tab" data-tab="explain">Explain Plan</button>
+          <span class="tabs-spacer"></span>
+          <button class="icon-btn small" id="btn-clear-log" title="Clear execution log" aria-label="Clear log"><svg class="ic"><use href="#i-trash"/></svg></button>
+          <div class="export-wrap">
+            <button class="btn ghost small" id="btn-export"><svg class="ic"><use href="#i-download"/></svg>Export</button>
+            <div class="menu" id="export-menu" hidden>
+              <button data-fmt="csv">Download CSV</button>
+              <button data-fmt="json">Download JSON</button>
+            </div>
+          </div>
+          <div class="view-toggles" role="group" aria-label="Result view">
+            <button class="vt active" data-view="table" title="Table view"><svg class="ic"><use href="#i-rows"/></svg></button>
+            <button class="vt" data-view="grid" title="Grid view"><svg class="ic"><use href="#i-grid"/></svg></button>
+            <button class="vt" data-view="list" title="List view"><svg class="ic"><use href="#i-list"/></svg></button>
+          </div>
+        </div>
+        <div class="summary-bar" id="summary-bar" hidden></div>
+        <div class="panes">
+          <div class="pane active" id="pane-output">
+            <div class="empty-state" id="output-empty">
+              <svg class="ic big"><use href="#i-table"/></svg>
+              <h4>No results yet</h4>
+              <p>Run a query to see its results here. New to SQL? Try the sample below.</p>
+              <code class="try-sql" id="try-sql">SELECT 1 + 1 AS two;</code>
+            </div>
+            <div class="result-scroll" id="result-wrap" hidden></div>
+          </div>
+          <div class="pane" id="pane-messages">
+            <div class="empty-state" id="messages-empty">
+              <svg class="ic big"><use href="#i-terminal"/></svg>
+              <h4>Execution log is empty</h4>
+              <p>Every time you press Run, a step-by-step log of what happened shows up here — useful when something goes wrong.</p>
+            </div>
+            <div class="messages-log" id="messages-log" hidden></div>
+          </div>
+          <div class="pane" id="pane-explain">
+            <div class="empty-state" id="explain-empty">
+              <svg class="ic big"><use href="#i-search"/></svg>
+              <h4>Nothing to explain yet</h4>
+              <p>Run any statement first, then open this tab to see how SQLite plans to execute it — great for understanding performance.</p>
+            </div>
+            <div class="explain-body" id="explain-body" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="terminal-panel" id="terminal-panel" hidden>
+        <div class="term-head">
+          <span class="term-title"><svg class="ic"><use href="#i-terminal"/></svg>Terminal</span>
+          <span class="muted term-hint">one-off commands · history with ↑ ↓</span>
+          <span class="flex-spacer"></span>
+          <button class="icon-btn small" id="btn-term-clear" title="Clear terminal"><svg class="ic"><use href="#i-x-circle"/></svg></button>
+          <button class="icon-btn small" id="btn-term-collapse" title="Collapse terminal"><svg class="ic chev"><use href="#i-chev-d"/></svg></button>
+        </div>
+        <div class="term-body" id="term-out"></div>
+        <input id="term-in" class="ghost-input" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      </section>
+    </main>
+    <div class="drag-bar v" id="drag-right" title="Drag to resize"></div>
+
+    <aside class="sidebar-right" id="sidebar-right">
+      <div class="rtabs">
+        <button class="rtab active" data-rtab="schema"><svg class="ic"><use href="#i-layers"/></svg>Schema</button>
+        <button class="rtab" data-rtab="help"><svg class="ic"><use href="#i-book"/></svg>Help</button>
+      </div>
+      <div class="rpane active" id="schema-pane">
+        <div class="empty-state slim" id="schema-empty">
+          <p>No tables yet. Create one from the editor:</p>
+          <code class="try-sql" id="try-create">CREATE TABLE friends (id INTEGER PRIMARY KEY, name TEXT);</code>
+        </div>
+        <div class="schema-list" id="schema-list"></div>
+      </div>
+      <div class="rpane" id="help-pane">
+        <div class="help-list" id="help-list"></div>
+        <button class="btn ghost wide" id="btn-cheatsheet-full"><svg class="ic"><use href="#i-book"/></svg>View Full Cheat Sheet</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<div id="tour-root"></div>
+
+<script src="js/shared/utils.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
