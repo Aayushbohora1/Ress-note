@@ -1,0 +1,9 @@
+{
+  "routes": [
+    { "src": "/css/(.*)", "headers": { "Cache-Control": "public, max-age=31536000" } },
+    { "src": "/js/(.*)", "headers": { "Cache-Control": "public, max-age=31536000" } },
+    { "src": "/assets/(.*)", "headers": { "Cache-Control": "public, max-age=31536000" } },
+    { "src": "/vendor/(.*)", "headers": { "Cache-Control": "public, max-age=31536000" } },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
