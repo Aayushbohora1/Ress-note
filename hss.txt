@@ -1,0 +1,155 @@
+# Build V1 — Roblox MCP Skeleton
+
+Create a minimal **Roblox MCP server for OpenCode**.
+
+The ONLY goal of V1 is:
+
+> **Make the MCP exist, run locally, and successfully connect to OpenCode.**
+
+Do not build asset generation, UI generation, VFX, animation, 3D models, Roblox Studio automation, databases, web dashboards, or anything advanced yet.
+
+## Requirements
+
+Use:
+
+* Node.js
+* TypeScript
+* Official MCP SDK
+* Zod
+* npm
+
+Create a clean project:
+
+```text
+roblox-mcp/
+├── src/
+│   ├── index.ts
+│   └── server.ts
+├── package.json
+├── tsconfig.json
+├── README.md
+├── .gitignore
+└── .env.example
+```
+
+## MCP Server
+
+The server should be named:
+
+```text
+roblox-game-mcp
+```
+
+Use MCP over the transport appropriate for a local OpenCode MCP server.
+
+The server must start successfully with:
+
+```bash
+npm install
+npm run build
+npm start
+```
+
+and development mode:
+
+```bash
+npm run dev
+```
+
+## ONE Tool Only
+
+Create exactly **one MCP tool**:
+
+```text
+hello_roblox
+```
+
+Input:
+
+```json
+{
+  "name": "string"
+}
+```
+
+Response:
+
+```text
+Hello {name}! Roblox Game MCP is working.
+```
+
+Example:
+
+```text
+hello_roblox("Aayush")
+```
+
+returns:
+
+```text
+Hello Aayush! Roblox Game MCP is working.
+```
+
+## OpenCode Connection
+
+Make the README explain exactly how to add this MCP server to OpenCode.
+
+The final setup should allow me to open OpenCode and ask:
+
+```text
+Use the Roblox MCP and call hello_roblox with my name.
+```
+
+OpenCode should successfully call the MCP tool and receive the response.
+
+## Quality
+
+Keep the implementation extremely simple.
+
+Do NOT:
+
+* add unnecessary dependencies
+* create a frontend
+* create a database
+* create a Roblox Studio plugin
+* manipulate Roblox files
+* generate assets
+* generate code for Roblox
+* add authentication
+* add cloud deployment
+* add APIs unrelated to MCP
+
+The code should be structured so we can add more MCP tools later.
+
+## README
+
+Include:
+
+1. What this project is
+2. Requirements
+3. Installation
+4. Build commands
+5. Running the MCP server
+6. OpenCode configuration
+7. How to test `hello_roblox`
+8. V2 roadmap
+
+## V1 Success Condition
+
+V1 is complete ONLY when:
+
+```text
+OpenCode
+   ↓
+MCP connection
+   ↓
+roblox-game-mcp
+   ↓
+hello_roblox
+   ↓
+"Hello Aayush! Roblox Game MCP is working."
+```
+
+That's it.
+
+Do not implement anything beyond this V1.
